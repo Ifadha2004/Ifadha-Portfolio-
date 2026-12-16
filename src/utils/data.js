@@ -85,7 +85,76 @@ export const WORK_EXPERIENCE = [
 ];
 
 export const MY_PROJECTS = [
-        {
+    {
+        images: [
+            "/AnatomiQ1.png",
+            "/AnatomiQ2.png",
+            "/AnatomiQ3.png",
+            "/AnatomiQ4.png",
+            "/AnatomiQ5.png",
+            "/AnatomiQ6.png"
+        ],
+
+        Pname: "AnatomiQ-AI — Intelligent Anatomical Recognition & Verification",
+
+        Pdescription:
+            "An AI-powered medical imaging research prototype developed for Middlesex University Dubai and Shealth.AI HealthHack 2026. The system identifies 10 anatomical classes across X-ray, CT and MRI using ResNet-18 feature extraction and modality-specific machine learning classifiers. It combines image-based recognition, metadata verification, calibrated confidence scores and uncertainty-aware review workflows. Developed as a collaborative project with an interactive medical image viewer, model evaluation dashboard, FastAPI backend and containerised deployment using Docker.",
+
+        tech: [
+            "Python",
+            "PyTorch",
+            "ResNet-18",
+            "Scikit-learn",
+            "Computer Vision",
+            "Pandas",
+            "pydicom",
+            "SimpleITK",
+            "FastAPI",
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Docker"
+        ],
+
+        github: "https://github.com/Ifadha2004/AnatomiQ-AI",
+        demo: "",
+    },
+    {
+        images: [
+            "/AVS1.png",
+            "/AVS2.png",
+            "/AVS3.png",
+            "/AVS4.png",
+            "/AVS5.png",
+            "/AVS6.png"
+        ],
+
+        Pname: "Amara Voss — Photography & Event Booking Platform",
+
+        Pdescription:
+            "Designed and developed a full-stack photography and event booking platform featuring an interactive photo gallery, persistent user favourites, session-based authentication and dynamic event reservations. Integrated Stripe Checkout in test mode with server-side pricing, verified payment webhooks, immutable order pricing and event capacity management. Built with a responsive frontend, RESTful API and PostgreSQL database, with cloud deployment across Vercel, Render and Neon.",
+
+        tech: [
+            "React 19",
+            "JavaScript",
+            "Vite",
+            "Tailwind CSS",
+            "Node.js",
+            "Express.js",
+            "PostgreSQL",
+            "Better Auth",
+            "Stripe",
+            "REST API",
+            "Neon",
+            "Vercel",
+            "Render"
+        ],
+
+        github: "https://github.com/Ifadha2004/Amara-Voss-Photography",
+        demo: "https://amara-voss-photography.vercel.app/",
+    },
+    {
         images: [
             "/Mulaan1.png",
             "/Mulaan2.png",
