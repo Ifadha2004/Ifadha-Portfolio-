@@ -1,66 +1,75 @@
-import React, {useEffect, useState} from 'react';
-import AOS from 'aos';
-import "aos/dist/aos.css";
-import './App.css';
-// Component Imports
-import Loader from './components/ui/Loader';
-import Hero from './components/Hero/Hero';
-import AboutMe from './components/AboutMe/AboutMe';
-import Skills from './components/Skills/Skills';
-import ProfessionalExperience from './components/Experience/Experience';
-import WorkExperience from './components/WorkExperiance/WorkExperiance';
-import MyProjects from './components/MyProjects/MyProjects';
-import ContactMe from './components/ContactMe/ContactMe';
-import Footer from './components/Footer/Footer';
-import { FloatingNavDemo } from './components/Header';
+import React, { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import { initLenis, destroyLenis } from "./lib/lenis";
+import Loader from "./components/ui/Loader";
+import Cursor from "./components/ui/Cursor";
+import ScrollProgress from "./components/ui/ScrollProgress";
+import Marquee from "./components/ui/Marquee";
+import Nav from "./components/Nav/Nav";
+import CommandPalette from "./components/Nav/CommandPalette";
+import Hero from "./components/Hero/Hero";
+import About from "./components/Sections/About";
+import Skills from "./components/Sections/Skills";
+import Experience from "./components/Sections/Experience";
+import Education from "./components/Sections/Education";
+import Projects from "./components/Projects/Projects";
+import Contact from "./components/Sections/Contact";
+import Footer from "./components/Sections/Footer";
+
+const STRIP = ["Full-Stack Development", "Data Science", "Machine Learning", "Product Engineering", "UI Craft"];
 
 const App = () => {
-  const [showLoader, setShowLoader] = useState(true);
+  // Intro plays once per browser session
+  const [loading, setLoading] = useState(() => {
+    try { return !sessionStorage.getItem("seen-intro"); } catch { return true; }
+  });
+  const [ready, setReady] = useState(!loading);
 
-  // Show loader only on the first visit in a session
   useEffect(() => {
-    const hasSeenIntro = sessionStorage.getItem("seen-intro");
-    if (hasSeenIntro) {
-      setShowLoader(false);
-    }
-
-    // ✅ AOS init here
-    AOS.init({
-      duration: 900,  // animation speed     
-      offset: 120,     // start animation before element is fully in viewport
-      easing: "ease-in-out",
-      once: false,
-      mirror: true,
-    });
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    initLenis();
+    return destroyLenis;
   }, []);
 
-  const handleIntroDone = () => {
-    sessionStorage.setItem("seen-intro", "1");
-    setShowLoader(false);
+  // Content mounts once the intro finishes, so entrance animations are seen.
+  const finishIntro = () => {
+    try { sessionStorage.setItem("seen-intro", "1"); } catch { /* private mode */ }
+    setLoading(false);
+    setReady(true);
+    setTimeout(() => ScrollTrigger.refresh(), 200);
   };
 
   return (
     <>
-      {showLoader ? (
-        <Loader onDone={handleIntroDone} />
-      ) : (
+      <div className="bg-fx" aria-hidden="true" />
+      <Cursor />
+
+      <AnimatePresence>{loading && <Loader key="loader" onDone={finishIntro} />}</AnimatePresence>
+
+      {ready && (
         <>
-          <FloatingNavDemo />
+          <ScrollProgress />
+          <Nav />
+          <CommandPalette />
 
-          {/* Main Content Sections */}
-          <main className="container">
-            <section id="hero"><Hero /></section>
-            <section id="about"><AboutMe /></section>
-            <section id="experience">
-              <ProfessionalExperience />
-            </section>
-            <section id="skills"><Skills /></section>
-            <section id="experience"><WorkExperience /></section>
-            <section id="projects"><MyProjects /></section>
-            <section id="contact"><ContactMe /></section>
+          <main>
+            <Hero />
+            <div className="strip">
+              <Marquee
+                items={STRIP}
+                render={(t, i) => <span className={`strip-item ${i % 2 ? "outline" : ""}`}>{t}</span>}
+              />
+            </div>
+            <About />
+            <Skills />
+            <Experience />
+            <Education />
+            <Projects />
+            <Contact />
           </main>
-
-          {/* Footer */}
           <Footer />
         </>
       )}

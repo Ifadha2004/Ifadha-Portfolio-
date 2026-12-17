@@ -1,70 +1,48 @@
-# Getting Started with Create React App
+# Ifadha Imran — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Full-Stack Developer · Data Science & AI. Built with React, Three.js (React Three Fiber), GSAP, Framer Motion, Lenis and Tailwind.
 
-## Available Scripts
+## Run it
 
-In the project directory, you can run:
+```bash
+npm install
+npm start        # http://localhost:3000
+npm run build    # production build → /build
+```
 
-### `npm start`
+## What's inside
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+| Feature | Where |
+| --- | --- |
+| 3D neural-network hero (particles that flee the cursor, wireframe core) | `src/components/Hero/NeuralScene.jsx` |
+| Buttery smooth scroll (Lenis ↔ GSAP ScrollTrigger) | `src/lib/lenis.js` |
+| Pinned horizontal-scroll "Selected work" + parallax screenshots | `src/components/Projects/Projects.jsx` |
+| Filterable archive with cursor-following image preview | same file |
+| Project case-study modal (gallery, keyboard nav) | `src/components/Projects/ProjectModal.jsx` |
+| Scroll-scrubbed About text, 3D-tilt portrait, count-up stats | `src/components/Sections/About.jsx`, `ui/ScrubText.jsx` |
+| Skills marquee rows | `src/components/Sections/Skills.jsx` |
+| Custom cursor, magnetic buttons, glow-follow cards | `ui/Cursor.jsx`, `ui/Magnetic.jsx` |
+| Active-section nav + mobile menu | `src/components/Nav/Nav.jsx` |
+| **Cmd/Ctrl + K** command palette (sections, projects, actions) | `src/components/Nav/CommandPalette.jsx` |
+| Design tokens (colours, fonts, spacing) | top of `src/styles/site.css` |
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Editing content
 
-### `npm test`
+- **Projects, skills, education:** `src/utils/data.js` (unchanged format).
+  Presentation extras — category, which 4 are "featured", short taglines — live in `src/utils/projects.js`.
+- **Hero copy / rotating words:** `src/components/Hero/Hero.jsx`
+- **Colours:** change `--accent` / `--accent-2` in `src/styles/site.css`.
+- **3D density:** particle counts in `NeuralScene.jsx` (`130` desktop / `70` mobile).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Performance & accessibility notes
 
-### `npm run build`
+- Screenshots were converted to resized WebP in `public/img/` (≈120 MB → ≈4 MB). Image paths in `data.js` are mapped automatically.
+  **You can delete the old `.png` / `.jpg` screenshots from `public/`** — nothing references them anymore (keep the logos, favicon and résumé PDF).
+- The WebGL scene is lazy-loaded, pauses when off-screen, lowers particle count/pixel ratio on mobile, and renders a single static frame for `prefers-reduced-motion`.
+- With reduced motion, smooth scroll, pinning and reveal animations are switched off and all content stays visible.
+- The pinned horizontal scroll only runs ≥ 900 px wide; on phones it's a native swipe carousel.
+- If WebGL isn't available the hero simply renders without the 3D layer.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Removed
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Unused dependencies (`swiper`, `react-slick`, `slick-carousel`, `react-scroll`, `react-router-dom`, `aos`, `@tailwindcss/vite`), the duplicate `main.jsx` entry, the CRA demo files, and the old per-section CSS.
