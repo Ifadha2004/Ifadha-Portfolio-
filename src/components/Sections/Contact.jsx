@@ -11,7 +11,7 @@ const EMAIL = "ifadhaimran04@gmail.com";
 
 const LINKS = [
   { icon: <MdEmail />, label: "Email", text: EMAIL, href: `mailto:${EMAIL}` },
-  { icon: <FaLinkedin />, label: "LinkedIn", text: "linkedin.com/in/ifadha-imran", href: "https://www.linkedin.com/in/ifadha-imran" },
+  { icon: <FaLinkedin />, label: "LinkedIn", text: "linkedin.com/in/ifadha-imran", href: "https://www.linkedin.com/in/ifadha-imran-016291369" },
   { icon: <FaGithub />, label: "GitHub", text: "github.com/Ifadha2004", href: "https://github.com/Ifadha2004" },
   { icon: <FaWhatsapp />, label: "WhatsApp", text: "+971 56 482 3989", href: "https://wa.me/971564823989" },
 ];
