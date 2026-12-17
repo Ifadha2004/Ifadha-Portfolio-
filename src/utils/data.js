@@ -61,7 +61,7 @@ export const WORK_EXPERIENCE = [
     {
         title: "MSc in Data Science and AI",
         university: "Middlesex University Dubai",
-        date: "(2026 January - Present)",
+        date: "(January 2026 - Present)",
         description: "Currently pursuing a Master of Science specializing in Data Science and Artificial Intelligence. The program focuses on advanced machine learning algorithms, big data analytics, and neural networks. I am developing expertise in transforming complex data sets into actionable insights and building intelligent systems that solve intricate real-world problems.",
     },
     {
@@ -245,7 +245,7 @@ export const MY_PROJECTS = [
             "Linear Regression"
         ],
 
-        github: "YOUR_GITHUB_LINK",
+        github: "https://github.com/Ifadha2004/health-dashboard",
         demo: "https://health-dashboard-two-mauve.vercel.app/",
     },
 
