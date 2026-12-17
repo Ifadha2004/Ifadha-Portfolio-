@@ -26,7 +26,7 @@ export default function CommandPalette() {
         run: () => navigator.clipboard?.writeText(EMAIL).then(() => window.dispatchEvent(new CustomEvent("toast", { detail: "Email copied" }))),
       },
       { group: "Actions", label: "Open GitHub", hint: "↗", run: () => window.open("https://github.com/Ifadha2004", "_blank") },
-      { group: "Actions", label: "Open LinkedIn", hint: "↗", run: () => window.open("https://www.linkedin.com/in/ifadha-imran", "_blank") },
+      { group: "Actions", label: "Open LinkedIn", hint: "↗", run: () => window.open("https://www.linkedin.com/in/ifadha-imran-016291369", "_blank") },
       ...PROJECTS.map((p) => ({
         group: "Projects", label: p.title, hint: p.category,
         run: () => window.dispatchEvent(new CustomEvent("open-project", { detail: { id: p.id } })),
